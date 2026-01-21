@@ -2,11 +2,26 @@
 
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Facebook, Twitter, Instagram } from 'lucide-react';
+import Subscribe from './Subscribe';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-gray-900 text-white">
+      {/* Newsletter Section */}
+      <div className="py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Subscribe
+            variant="compact"
+            title="Stay Updated"
+            description="Get tile care tips and special offers delivered to your inbox"
+            backgroundColor="bg-blue-600/20"
+            textColor="text-white"
+          />
+        </div>
+      </div>
+
+      {/* Footer Content */}
+      <div className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* About */}
           <motion.div
@@ -23,37 +38,53 @@ export default function Footer() {
             <p className="text-gray-400 mb-4">
               Premium tiles for every space. Transform your home with quality and style.
             </p>
-            <div className="flex gap-3">
-              <a
-                href="https://facebook.com"
+            <div className="flex gap-4">
+              <motion.a
+                href="https://www.facebook.com/profile.php?id=61563008337612"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Visit Facebook"
-                aria-label="Visit Tile Revive on Facebook"
-                className="p-2 bg-gray-800 rounded-lg hover:bg-blue-600 transition"
+                title="Visit Tile Revive on Facebook"
+                aria-label="Follow us on Facebook"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="p-3 bg-blue-600 rounded-full hover:bg-blue-700 transition-all duration-300 flex items-center justify-center"
               >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://twitter.com"
+                <Facebook size={20} />
+              </motion.a>
+              <motion.a
+                href="https://x.com/tile_revive"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Visit Twitter"
-                aria-label="Visit Tile Revive on Twitter"
-                className="p-2 bg-gray-800 rounded-lg hover:bg-blue-600 transition"
+                title="Visit Tile Revive on Twitter"
+                aria-label="Follow us on Twitter"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="p-3 bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 flex items-center justify-center"
               >
-                <Twitter size={18} />
-              </a>
-              <a
-                href="https://instagram.com"
+              <motion.a
+                href="https://www.tiktok.com/@tilerevive"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Visit Instagram"
-                aria-label="Visit Tile Revive on Instagram"
-                className="p-2 bg-gray-800 rounded-lg hover:bg-blue-600 transition"
+                title="Visit Tile Revive on Tiktok"
+                aria-label="Follow us on Tiktok"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="p-3 bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 flex items-center justify-center"
+              ></motion.a>
+                <Twitter size={20} />
+              </motion.a>
+              <motion.a
+                href="https://www.instagram.com/tilerevivesolutions/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Visit Tile Revive on Instagram"
+                aria-label="Follow us on Instagram"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="p-3 bg-pink-600 rounded-full hover:bg-pink-700 transition-all duration-300 flex items-center justify-center"
               >
-                <Instagram size={18} />
-              </a>
+                <Instagram size={20} />
+              </motion.a>
             </div>
           </motion.div>
 

@@ -5,6 +5,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import ProductGrid from './components/ProductGrid';
 import Features from './components/Features';
+import Subscribe from './components/Subscribe';
 import Footer from './components/Footer';
 import CartModal from './components/CartModal';
 import MpesaModal from './components/MpesaModal';
@@ -67,6 +68,10 @@ export default function Home() {
       <Hero onShopClick={handleShopClick} />
       <ProductGrid products={products} onAddToCart={handleAddToCart} />
       <Features />
+      <Subscribe
+        title="Stay in the Loop"
+        description="Subscribe to our newsletter for exclusive offers, tile care tips, and the latest news from Tile Revive."
+      />
       <Footer />
 
       {/* Modals */}

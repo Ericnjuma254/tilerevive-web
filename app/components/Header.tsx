@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { ShoppingCart, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -32,16 +33,19 @@ export default function Header({ cartCount, onCartClick }: HeaderProps) {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex gap-8">
-            <a href="#home" className="text-gray-700 hover:text-blue-600 transition">
+            <Link href="/" className="text-gray-700 hover:text-blue-600 transition font-medium">
               Home
-            </a>
-            <a href="#products" className="text-gray-700 hover:text-blue-600 transition">
+            </Link>
+            <Link href="/#products" scroll={false} className="text-gray-700 hover:text-blue-600 transition font-medium">
               Products
-            </a>
-            <a href="#about" className="text-gray-700 hover:text-blue-600 transition">
-              About
-            </a>
-            <a href="#contact" className="text-gray-700 hover:text-blue-600 transition">
+            </Link>
+            <Link href="/blog" className="text-gray-700 hover:text-blue-600 transition font-medium">
+              Blog
+            </Link>
+            <Link href="/media" className="text-gray-700 hover:text-blue-600 transition font-medium">
+              Media
+            </Link>
+            <a href="#contact" className="text-gray-700 hover:text-blue-600 transition font-medium">
               Contact
             </a>
           </nav>
@@ -77,16 +81,19 @@ export default function Header({ cartCount, onCartClick }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             className="md:hidden pb-4 flex flex-col gap-3"
           >
-            <a href="#home" className="text-gray-700 hover:text-blue-600">
+            <Link href="/" className="text-gray-700 hover:text-blue-600 font-medium">
               Home
-            </a>
-            <a href="#products" className="text-gray-700 hover:text-blue-600">
+            </Link>
+            <Link href="/#products" scroll={false} className="text-gray-700 hover:text-blue-600 font-medium">
               Products
-            </a>
-            <a href="#about" className="text-gray-700 hover:text-blue-600">
-              About
-            </a>
-            <a href="#contact" className="text-gray-700 hover:text-blue-600">
+            </Link>
+            <Link href="/blog" className="text-gray-700 hover:text-blue-600 font-medium">
+              Blog
+            </Link>
+            <Link href="/media" className="text-gray-700 hover:text-blue-600 font-medium">
+              Media
+            </Link>
+            <a href="#contact" className="text-gray-700 hover:text-blue-600 font-medium">
               Contact
             </a>
           </motion.nav>
