@@ -61,6 +61,8 @@ export default function Footer() {
                 whileTap={{ scale: 0.95 }}
                 className="p-3 bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 flex items-center justify-center"
               >
+                <Twitter size={20} />
+              </motion.a>
               <motion.a
                 href="https://www.tiktok.com/@tilerevive"
                 target="_blank"
@@ -69,8 +71,8 @@ export default function Footer() {
                 aria-label="Follow us on Tiktok"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                className="p-3 bg-sky-500 rounded-full hover:bg-sky-600 transition-all duration-300 flex items-center justify-center"
-              ></motion.a>
+                className="p-3 bg-black rounded-full hover:bg-gray-800 transition-all duration-300 flex items-center justify-center"
+              >
                 <Twitter size={20} />
               </motion.a>
               <motion.a

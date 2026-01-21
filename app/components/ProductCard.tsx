@@ -12,6 +12,20 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const renderStars = () => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <Star
+          key={i}
+          size={16}
+          className={i <= product.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}
+        />
+      );
+    }
+    return stars;
+  };
+
   return (
     <motion.div
       whileHover={{ y: -8 }}
@@ -31,9 +45,11 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
               In Stock
             </div>
           )}
-          <div className="absolute top-3 left-3 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
-            {product.category}
-          </div>
+          {product.discountPercentage && (
+            <div className="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+              -{product.discountPercentage}%
+            </div>
+          )}
           
           {/* View Details Overlay */}
           <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 flex items-center justify-center transition-all duration-300">
@@ -62,14 +78,22 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
 
         {/* Rating */}
         <div className="flex items-center gap-1 mb-4">
-          <Star size={16} className="fill-yellow-400 text-yellow-400" />
-          <span className="text-sm font-semibold text-gray-900">{product.rating}</span>
-          <span className="text-xs text-gray-500">(Reviews)</span>
+          <div className="flex">{renderStars()}</div>
+          <span className="text-xs text-gray-500">({product.reviews.length} reviews)</span>
         </div>
 
         {/* Price */}
         <div className="mb-4">
-          <p className="text-2xl font-bold text-blue-600">KES {product.price}</p>
+          {product.originalPrice ? (
+            <div className="flex items-center gap-2">
+              <p className="text-2xl font-bold text-blue-600">KES {product.price}</p>
+              <p className="text-lg text-gray-500 line-through">
+                KES {product.originalPrice}
+              </p>
+            </div>
+          ) : (
+            <p className="text-2xl font-bold text-blue-600">KES {product.price}</p>
+          )}
         </div>
 
         {/* Buttons */}

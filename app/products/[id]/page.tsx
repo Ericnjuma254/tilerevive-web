@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Star, Truck, Shield, RotateCcw } from 'lucide-react';
-import { products, Product } from '@/lib/products';
+import { products, Product, Review } from '@/lib/products';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import CartModal from '@/app/components/CartModal';
@@ -26,6 +26,12 @@ export default function ProductDetailPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const loadedIdRef = useRef<string | null>(null);
 
+  // Review form state
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewName, setReviewName] = useState('');
+  const [reviewComment, setReviewComment] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     const updateProduct = () => {
       if (params?.id && params.id !== loadedIdRef.current) {
@@ -37,6 +43,44 @@ export default function ProductDetailPage() {
     };
     updateProduct();
   }, [params?.id]);
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Mock API call
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const newReview: Review = {
+      id: new Date().toISOString(),
+      author: reviewName,
+      rating: reviewRating,
+      comment: reviewComment,
+      date: new Date().toISOString(),
+    };
+    if (product) {
+      setProduct({
+        ...product,
+        reviews: [newReview, ...product.reviews],
+      });
+    }
+    setReviewName('');
+    setReviewComment('');
+    setReviewRating(5);
+    setIsSubmitting(false);
+  };
+  
+  const renderStars = (rating: number) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <Star
+          key={i}
+          size={18}
+          className={i <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}
+        />
+      );
+    }
+    return stars;
+  };
 
   if (isLoading) {
     return (
@@ -126,10 +170,15 @@ export default function ProductDetailPage() {
             animate={{ opacity: 1, x: 0 }}
             className="flex flex-col justify-start"
           >
-            <div className="mb-4">
+            <div className="mb-4 flex justify-between items-center">
               <span className="inline-block bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
                 {product.category}
               </span>
+              {product.discountPercentage && (
+                <span className="inline-block bg-red-500 text-white px-3 py-1 rounded-full text-xs md:text-sm font-semibold">
+                  -{product.discountPercentage}% OFF
+                </span>
+              )}
             </div>
 
             <h1 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">{product.name}</h1>
@@ -137,21 +186,24 @@ export default function ProductDetailPage() {
             {/* Rating */}
             <div className="flex items-center gap-2 mb-6 flex-wrap">
               <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={18}
-                    className={product && i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}
-                  />
-                ))}
+                {renderStars(product.rating)}
               </div>
-              <span className="text-lg font-semibold text-gray-900">{product.rating}</span>
-              <span className="text-gray-600 text-sm">(250+ reviews)</span>
+              <span className="text-lg font-semibold text-gray-900">{product.rating.toFixed(1)}</span>
+              <a href="#reviews" className="text-gray-600 text-sm hover:text-blue-600">({product.reviews.length} reviews)</a>
             </div>
 
             {/* Price */}
             <div className="mb-8">
-              <p className="text-3xl md:text-5xl font-bold text-blue-600">KES {product.price.toLocaleString()}</p>
+              {product.originalPrice ? (
+                <div className="flex items-baseline gap-3">
+                  <p className="text-3xl md:text-5xl font-bold text-blue-600">KES {product.price.toLocaleString()}</p>
+                  <p className="text-xl md:text-2xl text-gray-500 line-through">
+                    KES {product.originalPrice.toLocaleString()}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-3xl md:text-5xl font-bold text-blue-600">KES {product.price.toLocaleString()}</p>
+              )}
               <p className="text-gray-600 text-sm mt-2">Price per unit</p>
             </div>
 
@@ -235,6 +287,89 @@ export default function ProductDetailPage() {
               <p className="text-green-700 font-semibold text-sm md:text-base">✓ In Stock - Available Now</p>
             </div>
           </motion.div>
+        </div>
+
+        {/* Reviews Section */}
+        <div id="reviews" className="mt-12 md:mt-20 border-t pt-12 md:pt-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Customer Reviews</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Review Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <h3 className="text-xl font-bold mb-4">Leave a Review</h3>
+              <form onSubmit={handleReviewSubmit} className="space-y-4 bg-gray-50 p-6 rounded-lg">
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Your Name</label>
+                  <input
+                    type="text"
+                    value={reviewName}
+                    onChange={(e) => setReviewName(e.target.value)}
+                    className="w-full p-2 border rounded"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Rating</label>
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        size={24}
+                        className={`cursor-pointer ${i < reviewRating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+                        onClick={() => setReviewRating(i + 1)}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Your Review</label>
+                  <textarea
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    className="w-full p-2 border rounded"
+                    rows={4}
+                    required
+                  />
+                </div>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50"
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit Review'}
+                </motion.button>
+              </form>
+            </motion.div>
+
+            {/* Existing Reviews */}
+            <div className="space-y-6">
+              {product.reviews.length > 0 ? (
+                product.reviews.map((review) => (
+                  <motion.div 
+                    key={review.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-white p-6 rounded-lg shadow"
+                  >
+                    <div className="flex justify-between items-center mb-2">
+                      <h4 className="font-bold text-gray-900">{review.author}</h4>
+                      <span className="text-xs text-gray-500">{new Date(review.date).toLocaleDateString()}</span>
+                    </div>
+                    <div className="flex items-center gap-1 mb-2">
+                      {renderStars(review.rating)}
+                    </div>
+                    <p className="text-gray-700">{review.comment}</p>
+                  </motion.div>
+                ))
+              ) : (
+                <p>No reviews yet. Be the first to review this product!</p>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Related Products */}
